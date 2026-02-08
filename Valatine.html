@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Janani & Prasath 💖</title>
+    <style>
+        body {
+            background: linear-gradient(to right, #ff9a9e, #fad0c4);
+            font-family: 'Comic Sans MS', cursive;
+            text-align: center;
+            padding: 40px;
+            overflow: hidden;
+        }
+
+        .box {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            max-width: 550px;
+            margin: auto;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            color: #ff3366;
+        }
+
+        p {
+            font-size: 18px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 10px;
+        }
+
+        .yes {
+            background-color: #ff3366;
+            color: white;
+        }
+
+        .no {
+            background-color: #ccc;
+            position: absolute;
+        }
+
+        .options button {
+            background-color: #ff69b4;
+            color: white;
+            display: block;
+            width: 85%;
+            margin: 10px auto;
+        }
+
+        img.gif {
+            width: 200px;
+            border-radius: 15px;
+            margin: 15px 0;
+        }
+
+        img.final-photo {
+            width: 280px;
+            border-radius: 20px;
+            margin-top: 20px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+
+        /* ❤️ Heart animation */
+        .heart {
+            position: absolute;
+            bottom: -50px;
+            color: rgba(255, 0, 85, 0.7);
+            font-size: 24px;
+            animation: floatUp 6s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-110vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="box" id="mainBox">
+    <h1>Janani, will you be my Valentine? 💕</h1>
+    <br>
+    <button class="yes" onclick="startQuestions()">Yes 💖</button>
+    <button class="no" id="noBtn">No 💔</button>
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+
+    noBtn.addEventListener("mouseover", () => {
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 100);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    });
+
+    const questions = [
+        {
+            q: "When did we first meet, Janani? 💑",
+            options: ["Mar 09", "Nov 15", "Feb 10", "Dec 12"],
+            answer: "Nov 15"
+        },
+        {
+            q: "What made you fall in love with me, Janani? 💖",
+            options: [
+                "Your smile and kindness 🥰",
+                "The way you care about me 💕",
+                "Your heart and soul ❤️",
+                "Everything about you 😘"
+            ],
+            answer: "Everything about you 😘",
+            typed: "Because you are my peace, my happiness, and my everything 💖"
+        },
+        {
+            q: "What do you like most about me, Janani? 😍",
+            options: ["My smile 😊", "My care 💗", "My voice 🎶", "Everything about you 💕"],
+            answer: "Everything about you 💕"
+        },
+        {
+            q: "Where should we go on our first date, Janani? 🌹",
+            options: ["Movie 🎬", "Beach 🌊", "Coffee ☕", "Anywhere with you 💖"],
+            answer: "Anywhere with you 💖"
+        },
+        {
+            q: "How much do you love me, Janani? 💘",
+            options: ["A little 😌", "A lot 💕", "To the moon 🌙", "Infinity ♾️"],
+            answer: "Infinity ♾️"
+        },
+        {
+            q: "Will you stay with me forever, Janani? 🥺",
+            options: ["Yes 💖", "Always 💍", "Of course 😘", "Forever & ever 💞"],
+            answer: "Forever & ever 💞"
+        }
+    ];
+
+    let currentQuestion = 0;
+
+    function startQuestions() {
+        showQuestion();
+    }
+
+    function showQuestion() {
+        const box = document.getElementById("mainBox");
+        const q = questions[currentQuestion];
+
+        box.innerHTML = `
+            <h1>${q.q}</h1>
+            <div class="options">
+                ${q.options.map(option => `
+                    <button onclick="selectAnswer('${option}')">${option}</button>
+                `).join("")}
+            </div>
+        `;
+    }
+
+    function selectAnswer(selected) {
+        const q = questions[currentQuestion];
+        const box = document.getElementById("mainBox");
+
+        let extra = "";
+
+        if (q.typed) {
+            extra = `<p><b>Your answer:</b> ${q.typed}</p>`;
+        }
+
+        box.innerHTML = `
+            <h1>${selected === q.answer ? "Perfect! 😍💖" : "Nice choice! 💕"}</h1>
+            <p>You chose: ${selected}</p>
+            <p>My favorite answer: ${q.answer}</p>
+            ${extra}
+            <br>
+            <button class="yes" onclick="nextQuestion()">Next 💌</button>
+        `;
+    }
+
+    function nextQuestion() {
+        currentQuestion++;
+        if (currentQuestion < questions.length) {
+            showQuestion();
+        } else {
+            finish();
+        }
+    }
+
+    function finish() {
+        const box = document.getElementById("mainBox");
+        box.innerHTML = `
+            <h1>I LOVE YOU 💖</h1>
+            <p>Janani, you are my Valentine 💕</p>
+            <p>Forever yours 😘💞</p>
+            <img class="final-photo" src="YOUR_IMAGE_URL_HERE" alt="Our love photo">
+            <p><b>Janani ❤️ Prasath</b></p>
+        `;
+    }
+
+    /* ❤️ Floating hearts */
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+        heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 7000);
+    }
+
+    setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
